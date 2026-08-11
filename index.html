@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SULTAN HEALTH CARE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#071b18;
+    color:#f5fff9;
+    overflow-x:hidden;
+}
+
+/* JUGNU BACKGROUND */
+body:before,
+body:after{
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(180,255,80,.12);
+    filter:blur(80px);
+    z-index:-1;
+    animation:glow 5s infinite alternate;
+}
+
+body:before{
+    top:5%;
+    left:-80px;
+}
+
+body:after{
+    right:-80px;
+    bottom:5%;
+}
+
+@keyframes glow{
+    from{transform:scale(.8);opacity:.4}
+    to{transform:scale(1.3);opacity:1}
+}
+
+/* FIRE FLY DOTS */
+.firefly{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:#d9ff6a;
+    border-radius:50%;
+    box-shadow:0 0 15px #d9ff6a,0 0 30px #baff3b;
+    animation:fly 6s infinite ease-in-out;
+    z-index:-1;
+}
+
+.f1{top:20%;left:15%}
+.f2{top:65%;left:75%;animation-delay:1s}
+.f3{top:40%;left:45%;animation-delay:2s}
+.f4{top:80%;left:20%;animation-delay:3s}
+.f5{top:15%;left:85%;animation-delay:4s}
+
+@keyframes fly{
+    0%,100%{transform:translate(0,0);opacity:.2}
+    50%{transform:translate(40px,-50px);opacity:1}
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:35px 18px 25px;
+    background:linear-gradient(180deg,#092a24,#071b18);
+}
+
+.logo{
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #d9ff6a;
+    box-shadow:0 0 20px #baff3b,0 0 50px rgba(186,255,59,.3);
+}
+
+header h1{
+    margin-top:15px;
+    font-size:30px;
+    color:#e3ff9a;
+    letter-spacing:2px;
+}
+
+header p{
+    margin-top:8px;
+    color:#b8d6c7;
+}
+
+/* SEARCH */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.search-card{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(217,255,106,.25);
+    padding:22px;
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 15px 50px rgba(0,0,0,.25);
+}
+
+.search-card h2{
+    text-align:center;
+    color:#e3ff9a;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:17px;
+    border-radius:15px;
+    border:1px solid #5d8d6d;
+    background:#061612;
+    color:white;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    margin-top:12px;
+    border:0;
+    border-radius:15px;
+    background:linear-gradient(135deg,#cfff5a,#75c94b);
+    color:#102315;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+/* SUGGESTIONS */
+.suggestions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-top:15px;
+}
+
+.suggestions span{
+    padding:8px 12px;
+    border-radius:20px;
+    background:rgba(217,255,106,.1);
+    border:1px solid rgba(217,255,106,.25);
+    color:#dfff9a;
+    cursor:pointer;
+    font-size:13px;
+}
+
+/* RESULTS */
+#result{
+    margin-top:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    padding:22px;
+    margin-bottom:18px;
+    backdrop-filter:blur(10px);
+}
+
+.card h2{
+    color:#e3ff9a;
+    margin-bottom:14px;
+}
+
+.card h3{
+    margin:15px 0 8px;
+    color:#bfff83;
+}
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.food{
+    padding:15px;
+    border-radius:18px;
+    background:rgba(0,0,0,.22);
+    border:1px solid rgba(217,255,106,.15);
+}
+
+.food .emoji{
+    font-size:34px;
+}
+
+.food h4{
+    margin:7px 0;
+}
+
+.food p{
+    color:#b8d6c7;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.tag{
+    display:inline-block;
+    margin:4px;
+    padding:7px 10px;
+    border-radius:20px;
+    background:rgba(217,255,106,.1);
+    color:#dfff9a;
+    font-size:13px;
+}
+
+.warning{
+    border-left:4px solid #ffc857;
+    background:rgba(255,200,87,.07);
+}
+
+footer{
+    text-align:center;
+    padding:30px 15px;
+    color:#91aa9d;
+    font-size:13px;
+}
+
+.love{
+    color:#dfff7a;
+    margin-top:7px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    header h1{
+        font-size:24px;
+    }
+
+    .food-grid{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        padding:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="firefly f1"></div>
+<div class="firefly f2"></div>
+<div class="firefly f3"></div>
+<div class="firefly f4"></div>
+<div class="firefly f5"></div>
+
+<header>
+
+    <!-- APNI PHOTO KA NAAM YAHAN CHANGE KAREIN -->
+    <img src="YOUR-PHOTO.jpg" class="logo" alt="Sultan Health Care">
+
+    <h1>✨ SULTAN HEALTH CARE ✨</h1>
+
+    <p>
+        Smart Food • Nutrition • Healthy Lifestyle
+    </p>
+
+    <p class="love">
+        Made with care ❤️
+    </p>
+
+</header>
+
+<div class="container">
+
+<div class="search-card">
+
+    <h2>🔎 Apne Body Part ko Search Karein</h2>
+
+    <input
+        id="search"
+        type="text"
+        placeholder="Example: Eyes, Heart, Skin, Hair, Bones..."
+        onkeyup="liveSearch()"
+    >
+
+    <button onclick="searchHealth()">
+        ✨ Find Healthy Foods
+    </button>
+
+    <div class="suggestions">
+        <span onclick="quick('eyes')">👀 Eyes</span>
+        <span onclick="quick('heart')">❤️ Heart</span>
+        <span onclick="quick('skin')">🧴 Skin</span>
+        <span onclick="quick('hair')">💇 Hair</span>
+        <span onclick="quick('bones')">🦴 Bones</span>
+        <span onclick="quick('brain')">🧠 Brain</span>
+        <span onclick="quick('muscles')">💪 Muscles</span>
+        <span onclick="quick('stomach')">🦠 Stomach</span>
+    </div>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<footer>
+
+    <strong>SULTAN HEALTH CARE</strong>
+
+    <div>
+        General nutrition information for educational purposes.
+    </div>
+
+    <div style="margin-top:8px">
+        Food is not a replacement for prescribed medicine.
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================
+   HEALTH DATABASE
+========================= */
+
+const database = {
+
+eyes:{
+    title:"👀 Eyes Health",
+    nutrients:["Vitamin A","Lutein","Zeaxanthin","Omega-3","Vitamin C"],
+    foods:[
+        ["🥕","Carrot","Beta-carotene / Vitamin A","Normal vision support"],
+        ["🥬","Spinach","Lutein + Zeaxanthin","Eye antioxidant support"],
+        ["🥚","Egg","Lutein + Zeaxanthin","Supports eye nutrition"],
+        ["🍊","Orange","Vitamin C","Antioxidant support"],
+        ["🐟","Fish","Omega-3","Supports overall eye health"]
+    ]
+},
+
+heart:{
+    title:"❤️ Heart Health",
+    nutrients:["Omega-3","Fiber","Potassium","Magnesium"],
+    foods:[
+        ["🐟","Fish","Omega-3","Heart-friendly nutrition"],
+        ["🍌","Banana","Potassium","Normal muscle function"],
+        ["🥣","Oats","Soluble Fiber","Supports healthy diet"],
+        ["🥑","Avocado","Healthy fats","Heart-friendly fat source"],
+        ["🌰","Walnuts","Omega-3 + healthy fats","Heart-friendly nutrition"]
+    ]
+},
+
+skin:{
+    title:"🧴 Skin Health",
+    nutrients:["Vitamin C","Vitamin E","Protein","Zinc","Omega-3"],
+    foods:[
+        ["🍊","Orange","Vitamin C","Collagen support"],
+        ["🥭","Mango","Vitamin A + C","Skin nutrition"],
+        ["🥜","Almonds","Vitamin E","Antioxidant support"],
+        ["🥚","Egg","Protein","Tissue maintenance"],
+        ["🥑","Avocado","Healthy fats","Skin-friendly nutrition"]
+    ]
+},
+
+hair:{
+    title:"💇 Hair Health",
+    nutrients:["Protein","Iron","Zinc","B12","Biotin"],
+    foods:[
+        ["🥚","Egg","Protein + B12","Hair structure support"],
+        ["🥬","Spinach","Iron + Folate","Nutrient support"],
+        ["🌰","Almonds","Vitamin E + Magnesium","Healthy diet support"],
+        ["🫘","Dal","Protein + Iron","Protein source"],
+        ["🥛","Milk","Protein + B12","Nutrient support"]
+    ]
+},
+
+bones:{
+    title:"🦴 Bones & Teeth",
+    nutrients:["Calcium","Vitamin D","Vitamin K","Protein","Magnesium"],
+    foods:[
+        ["🥛","Milk","Calcium + Protein","Bone nutrition"],
+        ["🥣","Curd","Calcium + Protein","Bone support"],
+        ["🌱","Ragi","Calcium","Calcium-rich Indian food"],
+        ["🌰","Sesame","Calcium","Mineral source"],
+        ["🥬","Leafy Greens","Vitamin K + Minerals","Bone-friendly diet"]
+    ]
+},
+
+brain:{
+    title:"🧠 Brain & Nerves",
+    nutrients:["Omega-3","B12","Folate","Choline","Magnesium"],
+    foods:[
+        ["🐟","Fish","Omega-3","Brain-friendly nutrition"],
+        ["🥚","Egg","Choline + B12","Nervous-system nutrition"],
+        ["🌰","Walnuts","Healthy fats","Brain-friendly diet"],
+        ["🥬","Spinach","Folate","Nutrient support"],
+        ["🥛","Milk","B12 + Protein","Balanced nutrition"]
+    ]
+},
+
+muscles:{
+    title:"💪 Muscle Health",
+    nutrients:["Protein","Magnesium","Potassium","Vitamin D"],
+    foods:[
+        ["🥚","Egg","High-quality Protein","Muscle maintenance"],
+        ["🍌","Banana","Potassium","Normal muscle function"],
+        ["🥛","Milk","Protein + Calcium","Muscle and bone nutrition"],
+        ["🫘","Dal","Protein","Plant protein source"],
+        ["🌱","Soy","Protein","Protein-rich food"]
+    ]
+},
+
+stomach:{
+    title:"🦠 Gut & Digestion",
+    nutrients:["Fiber","Probiotics","Water","Prebiotics"],
+    foods:[
+        ["🍎","Apple","Fiber","Digestive support"],
+        ["🍌","Banana","Fiber","Gut-friendly food"],
+        ["🥣","Oats","Soluble Fiber","Digestive support"],
+        ["🥛","Curd","Live cultures","Gut-friendly nutrition"],
+        ["🥕","Carrot","Fiber","Digestive support"]
+    ]
+},
+
+immunity:{
+    title:"🛡️ Immunity Support",
+    nutrients:["Vitamin C","Vitamin D","Zinc","Protein","Vitamin A"],
+    foods:[
+        ["🍊","Orange","Vitamin C","Immune nutrition"],
+        ["🍋","Lemon","Vitamin C","Vitamin C source"],
+        ["🥚","Egg","Protein + B12","Nutritional support"],
+        ["🥕","Carrot","Vitamin A precursor","Immune nutrition"],
+        ["🌰","Seeds","Zinc + minerals","Balanced nutrition"]
+    ]
+}
+
+};
+
+
+/* SEARCH */
+
+function searchHealth(){
+
+    let query =
+        document.getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    showResult(query);
+}
+
+function liveSearch(){
+
+    let query =
+        document.getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    if(query.length >= 3){
+        showResult(query);
+    }
+}
+
+function quick(type){
+
+    document.getElementById("search").value = type;
+
+    showResult(type);
+}
+
+
+function showResult(query){
+
+    const result =
+        document.getElementById("result");
+
+    let data = database[query];
+
+    /* HINDI / ALTERNATIVE SEARCH */
+
+    if(!data){
+
+        if(query.includes("eye") || query.includes("aankh"))
+            data=database.eyes;
+
+        else if(query.includes("heart") || query.includes("dil"))
+            data=database.heart;
+
+        else if(query.includes("skin") || query.includes("twacha"))
+            data=database.skin;
+
+        else if(query.includes("hair") || query.includes("baal"))
+            data=database.hair;
+
+        else if(query.includes("bone") || query.includes("haddi"))
+            data=database.bones;
+
+        else if(query.includes("brain") || query.includes("dimag"))
+            data=database.brain;
+
+        else if(query.includes("muscle"))
+            data=database.muscles;
+
+        else if(query.includes("stomach") || query.includes("pet"))
+            data=database.stomach;
+
+        else if(query.includes("immunity"))
+            data=database.immunity;
+    }
+
+
+    if(!data){
+
+        result.innerHTML=`
+
+        <div class="card">
+
+            <h2>🔎 Search Result</h2>
+
+            <p>
+            Abhi database mein is body part ki information
+            available nahi hai.
+            </p>
+
+            <h3>Try karein:</h3>
+
+            <p>
+            Eyes • Heart • Skin • Hair • Bones • Brain
+            • Muscles • Stomach • Immunity
+            </p>
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+
+    let foodHTML="";
+
+    data.foods.forEach(food=>{
+
+        foodHTML += `
+
+        <div class="food">
+
+            <div class="emoji">${food[0]}</div>
+
+            <h4>${food[1]}</h4>
+
+            <p>
+            <strong>Nutrients:</strong><br>
+            ${food[2]}
+            </p>
+
+            <p style="margin-top:6px">
+            <strong>Benefit:</strong><br>
+            ${food[3]}
+            </p>
+
+        </div>
+
+        `;
+
+    });
+
+
+    result.innerHTML=`
+
+    <div class="card">
+
+        <h2>${data.title}</h2>
+
+        <h3>🧬 Important Nutrients</h3>
+
+        <div>
+
+        ${data.nutrients.map(
+            n=>`<span class="tag">${n}</span>`
+        ).join("")}
+
+        </div>
+
+        <h3>🥗 Indian Foods</h3>
+
+        <div class="food-grid">
+
+            ${foodHTML}
+
+        </div>
+
+    </div>
+
+
+    <div class="card warning">
+
+        <h2>💊 Medicine & Safety</h2>
+
+        <p>
+        Ye website general nutrition information ke liye hai.
+        Food kisi prescribed medicine ka replacement nahi hai.
+        </p>
+
+        <br>
+
+        <p>
+        Agar kisi deficiency ya disease ka doubt ho,
+        doctor se proper test aur medical advice lena best hai.
+        </p>
+
+        <br>
+
+        <strong>⚠️ Important:</strong>
+
+        <p>
+        Supplements aur medicines kuch foods ke saath
+        interact kar sakte hain. Isliye medicines ko
+        khud se start/stop na karein.
+        </p>
+
+    </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
